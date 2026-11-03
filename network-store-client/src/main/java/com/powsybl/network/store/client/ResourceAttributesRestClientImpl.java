@@ -110,7 +110,6 @@ public class ResourceAttributesRestClientImpl implements ResourceAttributesRestC
             }
         }
         var converter = createMapping();
-        converter.getObjectMapper().enable(MapperFeature.DEFAULT_VIEW_INCLUSION);
         converters.add(0, converter);
     }
 
