@@ -23,18 +23,23 @@ public class StaticVarCompensatorAdderImpl extends AbstractInjectionAdder<Static
 
     private double bMax = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private double voltageSetpoint = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private double reactivePowerSetpoint = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private RegulationMode regulationMode;
 
+    // TODO: to remove when backward compatibility is removed
     private Terminal regulatingTerminal;
 
     private double localTargetQ = Double.NaN;
 
     private double localTargetV = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private Boolean regulating;
 
     private VoltageRegulation.VoltageRegulationAttributes voltageRegulationAttributes = null;

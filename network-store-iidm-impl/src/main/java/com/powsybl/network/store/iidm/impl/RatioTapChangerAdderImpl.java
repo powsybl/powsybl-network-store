@@ -31,11 +31,13 @@ public class RatioTapChangerAdderImpl extends AbstractTapChangerAdder implements
 
     private final List<TapChangerStepAttributes> steps = new ArrayList<>();
 
+    // TODO: to remove when backward compatibility is removed
     private double regulationValue = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private RegulationMode regulationMode;
 
-    //TODO: to remove when deprecated voltage regulation methods are removed
+    // TODO: to remove when backward compatibility is removed
     private Boolean legacyRegulating;
 
     private VoltageRegulation.VoltageRegulationAttributes voltageRegulationAttributes = null;

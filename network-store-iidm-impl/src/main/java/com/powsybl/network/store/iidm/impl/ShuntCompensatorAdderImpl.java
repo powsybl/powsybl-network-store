@@ -26,14 +26,18 @@ public class ShuntCompensatorAdderImpl extends AbstractInjectionAdder<ShuntCompe
 
     private Integer solvedSectionCount;
 
+    // TODO: to remove when backward compatibility is removed
     private Terminal regulatingTerminal;
 
+    // TODO: to remove when backward compatibility is removed
     private boolean voltageRegulatorOn = false;
 
+    // TODO: to remove when backward compatibility is removed
     private double targetV = Double.NaN;
 
     private double localTargetV = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private double targetDeadband = Double.NaN;
 
     private VoltageRegulation.VoltageRegulationAttributes voltageRegulationAttributes = null;

@@ -18,10 +18,13 @@ import static com.powsybl.iidm.network.util.VoltageRegulationUtils.createVoltage
  */
 public class VscConverterStationAdderImpl extends AbstractHvdcConverterStationAdder<VscConverterStationAdderImpl> implements VscConverterStationAdder {
 
+    // TODO: to remove when backward compatibility is removed
     private Boolean voltageRegulatorOn;
 
+    // TODO: to remove when backward compatibility is removed
     private double reactivePowerSetPoint = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private double voltageSetPoint = Double.NaN;
 
     private double localTargetQ = Double.NaN;
@@ -30,6 +33,7 @@ public class VscConverterStationAdderImpl extends AbstractHvdcConverterStationAd
 
     private VoltageRegulation.VoltageRegulationAttributes voltageRegulationAttributes = null;
 
+    // TODO: to remove when backward compatibility is removed
     private Terminal regulatingTerminal;
 
     VscConverterStationAdderImpl(Resource<VoltageLevelAttributes> voltageLevelResource, NetworkObjectIndex index) {

@@ -24,18 +24,21 @@ class GeneratorAdderImpl extends AbstractInjectionAdder<GeneratorAdderImpl> impl
 
     private double maxP = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private Boolean voltageRegulatorOn;
 
     private double targetP = Double.NaN;
 
     private double localTargetQ = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private double targetV = Double.NaN;
 
     private double localTargetV = Double.NaN;
 
     private double ratedS = Double.NaN;
 
+    // TODO: to remove when backward compatibility is removed
     private Terminal regulatingTerminal;
 
     private VoltageRegulation.VoltageRegulationAttributes voltageRegulationAttributes = null;
