@@ -72,10 +72,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     VoltageRegulation.VoltageRegulationAttributes toVoltageRegulationAttributes() {
         VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
-        if (attributes == null) {
-            return null;
-        }
-        return new VoltageRegulation.VoltageRegulationAttributes(
+        return attributes == null ? null : new VoltageRegulation.VoltageRegulationAttributes(
             attributes.getTargetValue(),
             attributes.getTargetDeadband(),
             attributes.getSlope(),
