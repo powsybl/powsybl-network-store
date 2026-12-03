@@ -18,7 +18,8 @@ import lombok.Getter;
  * @author Etienne Homer <etienne.homer at rte-france.com>
  */
 public abstract class AbstractRegulatingInjection<I extends Injection<I> & VoltageRegulationHolder<I>, D extends InjectionAttributes & VoltageRegulationHolderAttributes>
-        extends AbstractInjectionImpl<I, D> implements VoltageRegulationHolder<I> {
+        extends AbstractInjectionImpl<I, D>
+        implements VoltageRegulationHolder<I> {
 
     @Getter
     protected final InjectionRegulatingPoint<I, D> regulatingPoint;
