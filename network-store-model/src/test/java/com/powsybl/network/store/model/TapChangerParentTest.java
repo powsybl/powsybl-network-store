@@ -7,6 +7,7 @@
 package com.powsybl.network.store.model;
 
 import com.powsybl.iidm.network.PhaseTapChanger.RegulationMode;
+import com.powsybl.iidm.network.regulation.VoltageRegulationAdder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -138,6 +139,7 @@ class TapChangerParentTest {
                                 .regulatingPoint(phaseTapChangerRegulatingPointAttributes)
                                 .loadTapChangingCapabilities(true)
                                 .targetDeadband(1.)
+                                .voltageRegulation(VoltageRegulationAttributes.builder().targetValue(10.).build())
                                 .steps(tapChangerStepsB)
                                 .build()
                         )
@@ -230,6 +232,7 @@ class TapChangerParentTest {
                                 .regulatingPoint(ratioTapChangerRegulatingPointAttributes)
                                 .loadTapChangingCapabilities(true)
                                 .targetDeadband(1.)
+                                .voltageRegulation(VoltageRegulationAttributes.builder().targetValue(10.).build())
                                 .steps(tapChangerStepsB)
                                 .build()
                             )
