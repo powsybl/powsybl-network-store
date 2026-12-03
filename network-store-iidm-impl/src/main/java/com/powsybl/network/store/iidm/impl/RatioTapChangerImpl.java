@@ -14,6 +14,7 @@ import com.powsybl.network.store.model.*;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 /**
  * @author Geoffroy Jamgotchian <geoffroy.jamgotchian at rte-france.com>
@@ -42,7 +43,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
         return attributes == null ? null : attributes.getVoltageRegulation();
     }
 
-    private VoltageRegulation.VoltageRegulationAttributes toCoreAttributes(java.util.function.UnaryOperator<VoltageRegulation.VoltageRegulationAttributes> modifier) {
+    private VoltageRegulation.VoltageRegulationAttributes toVoltageRegulationAttributes(UnaryOperator<VoltageRegulation.VoltageRegulationAttributes> modifier) {
         VoltageRegulation voltageRegulation = getVoltageRegulation();
         return voltageRegulation != null ? modifier.apply(voltageRegulation.getAttributes()) : null;
     }
@@ -126,7 +127,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
 
     @Override
     public RatioTapChangerImpl setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities) {
-        ValidationUtil.checkRatioTapChangerRegulation(parent, toCoreAttributes(a -> a),
+        ValidationUtil.checkRatioTapChangerRegulation(parent, toVoltageRegulationAttributes(a -> a),
             loadTapChangingCapabilities,
             parent.getNetwork(), parent.getNetwork().getMinValidationLevel(), parent.getNetwork().getReportNodeContext().getReportNode());
         return super.setLoadTapChangingCapabilities(loadTapChangingCapabilities);
@@ -313,7 +314,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
     @Override
     public RatioTapChanger setTargetV(double targetV) {
         double oldValue = Double.NaN;
-        VoltageRegulation.VoltageRegulationAttributes attributes = toCoreAttributes(a -> a.withTargetValue(targetV).withMode(RegulationMode.VOLTAGE));
+        VoltageRegulation.VoltageRegulationAttributes attributes = toVoltageRegulationAttributes(a -> a.withTargetValue(targetV).withMode(RegulationMode.VOLTAGE));
         ValidationUtil.checkRatioTapChangerRegulation(parent, attributes,
             hasLoadTapChangingCapabilities(),
             parent.getNetwork(), parent.getNetwork().getMinValidationLevel(), parent.getNetwork().getReportNodeContext().getReportNode());
@@ -344,7 +345,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
     @Override
     public RatioTapChangerImpl setRegulating(boolean regulating) {
         NetworkImpl network = index.getNetwork();
-        VoltageRegulation.VoltageRegulationAttributes attributes = toCoreAttributes(a -> a.withRegulating(regulating));
+        VoltageRegulation.VoltageRegulationAttributes attributes = toVoltageRegulationAttributes(a -> a.withRegulating(regulating));
         ValidationUtil.checkRatioTapChangerRegulation(parent, attributes,
             hasLoadTapChangingCapabilities(),
             network, network.getMinValidationLevel(), network.getReportNodeContext().getReportNode());
@@ -373,7 +374,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
     @Override
     public RatioTapChangerImpl setRegulationTerminal(Terminal regulationTerminal) {
         NetworkImpl network = index.getNetwork();
-        VoltageRegulation.VoltageRegulationAttributes attributes = toCoreAttributes(a -> a.withTerminalAndTargetValue(regulationTerminal, getRegulationValue()));
+        VoltageRegulation.VoltageRegulationAttributes attributes = toVoltageRegulationAttributes(a -> a.withTerminalAndTargetValue(regulationTerminal, getRegulationValue()));
         ValidationUtil.checkRatioTapChangerRegulation(parent, attributes,
             hasLoadTapChangingCapabilities(),
             network, network.getMinValidationLevel(), network.getReportNodeContext().getReportNode());
