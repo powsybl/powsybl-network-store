@@ -23,5 +23,5 @@ import lombok.experimental.SuperBuilder;
 public class RatioTapChangerAttributes extends TapChangerAttributes implements VoltageRegulationHolderAttributes {
 
     @Schema(description = "Voltage regulation")
-    private VoltageRegulationAttributes voltageRegulation;
+    private VoltageRegulationNetworkStoreAttributes voltageRegulation;
 }

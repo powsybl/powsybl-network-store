@@ -100,13 +100,13 @@ public class BatteryAdderImpl extends AbstractInjectionAdder<BatteryAdderImpl> i
                         .maxQ(Double.MAX_VALUE)
                         .build();
 
-        VoltageRegulationAttributes persistedVoltageRegulation = null;
+        VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation = null;
         if (voltageRegulationAttributes != null) {
             ResourceType regulatedResourceType = voltageRegulationAttributes.terminal() != null
                 ? ((AbstractIdentifiableImpl<?, ?>) voltageRegulationAttributes.terminal().getConnectable()).getResource().getType()
                 : ResourceType.BATTERY;
             String regulationMode = voltageRegulationAttributes.mode() != null ? voltageRegulationAttributes.mode().name() : null;
-            persistedVoltageRegulation = VoltageRegulationAttributes.builder()
+            persistedVoltageRegulation = VoltageRegulationNetworkStoreAttributes.builder()
                 .regulatingEquipmentId(id)
                 .regulatingResourceType(ResourceType.BATTERY)
                 .regulatingTapChangerType(RegulatingTapChangerType.NONE)

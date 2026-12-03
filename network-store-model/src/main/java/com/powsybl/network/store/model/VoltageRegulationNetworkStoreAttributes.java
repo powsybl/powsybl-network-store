@@ -21,7 +21,8 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 @Schema(description = "Voltage regulation attributes")
-public class VoltageRegulationAttributes extends RegulatingPointAttributes {
+// "NetworkStore" added in the class name to differentiate from com.powsybl.iidm.network.regulation.VoltageRegulation.VoltageRegulationAttributes
+public class VoltageRegulationNetworkStoreAttributes extends RegulatingPointAttributes {
 
     @Schema(description = "Target value of the regulation (in kV for voltage regulation, in MVar for reactive power regulation, load sign convention)")
     private double targetValue;

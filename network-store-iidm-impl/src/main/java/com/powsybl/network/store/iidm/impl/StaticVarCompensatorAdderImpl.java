@@ -98,7 +98,7 @@ public class StaticVarCompensatorAdderImpl extends AbstractInjectionAdder<Static
         }
     }
 
-    private VoltageRegulationAttributes createVoltageRegulationAttributes(String id) {
+    private VoltageRegulationNetworkStoreAttributes createVoltageRegulationAttributes(String id) {
         if (voltageRegulationAttributes == null) {
             return null;
         }
@@ -106,7 +106,7 @@ public class StaticVarCompensatorAdderImpl extends AbstractInjectionAdder<Static
             ? ((AbstractIdentifiableImpl<?, ?>) voltageRegulationAttributes.terminal().getConnectable()).getResource().getType()
             : ResourceType.STATIC_VAR_COMPENSATOR;
         String regulationMode = voltageRegulationAttributes.mode() != null ? voltageRegulationAttributes.mode().name() : null;
-        return VoltageRegulationAttributes.builder()
+        return VoltageRegulationNetworkStoreAttributes.builder()
             .regulatingEquipmentId(id)
             .regulatingResourceType(ResourceType.STATIC_VAR_COMPENSATOR)
             .regulatingTapChangerType(RegulatingTapChangerType.NONE)
@@ -143,7 +143,7 @@ public class StaticVarCompensatorAdderImpl extends AbstractInjectionAdder<Static
             getNetwork().getMinValidationLevel(),
             getNetwork().getReportNodeContext().getReportNode());
 
-        VoltageRegulationAttributes persistedVoltageRegulation = createVoltageRegulationAttributes(id);
+        VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation = createVoltageRegulationAttributes(id);
 
         Resource<StaticVarCompensatorAttributes> resource = Resource.staticVarCompensatorBuilder()
                 .id(id)

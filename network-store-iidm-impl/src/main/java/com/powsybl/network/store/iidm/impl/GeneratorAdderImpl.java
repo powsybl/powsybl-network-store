@@ -150,13 +150,13 @@ class GeneratorAdderImpl extends AbstractInjectionAdder<GeneratorAdderImpl> impl
                         .maxQ(Double.MAX_VALUE)
                         .build();
 
-        VoltageRegulationAttributes persistedVoltageRegulation = null;
+        VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation = null;
         if (voltageRegulationAttributes != null) {
             ResourceType regulatedResourceType = voltageRegulationAttributes.terminal() != null
                 ? ((AbstractIdentifiableImpl<?, ?>) voltageRegulationAttributes.terminal().getConnectable()).getResource().getType()
                 : ResourceType.GENERATOR;
             String regulationMode = voltageRegulationAttributes.mode() != null ? voltageRegulationAttributes.mode().name() : null;
-            persistedVoltageRegulation = VoltageRegulationAttributes.builder()
+            persistedVoltageRegulation = VoltageRegulationNetworkStoreAttributes.builder()
                 .regulatingEquipmentId(id)
                 .regulatingResourceType(ResourceType.GENERATOR)
                 .regulatingTapChangerType(RegulatingTapChangerType.NONE)
@@ -182,7 +182,7 @@ class GeneratorAdderImpl extends AbstractInjectionAdder<GeneratorAdderImpl> impl
     }
 
     private Resource<GeneratorAttributes> createResource(String id,
-                                                         VoltageRegulationAttributes persistedVoltageRegulation,
+                                                         VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation,
                                                          MinMaxReactiveLimitsAttributes minMaxAttributes) {
         return Resource.generatorBuilder()
                 .id(id)

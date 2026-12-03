@@ -11,7 +11,7 @@ package com.powsybl.network.store.model;
  */
 public interface VoltageRegulationHolderAttributes {
 
-    VoltageRegulationAttributes getVoltageRegulation();
+    VoltageRegulationNetworkStoreAttributes getVoltageRegulation();
 
-    void setVoltageRegulation(VoltageRegulationAttributes voltageRegulation);
+    void setVoltageRegulation(VoltageRegulationNetworkStoreAttributes voltageRegulation);
 }

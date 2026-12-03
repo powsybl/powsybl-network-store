@@ -37,7 +37,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
         return attributesGetter.apply(resource.getAttributes()).getRatioTapChangerAttributes();
     }
 
-    private VoltageRegulationAttributes getVoltageRegulationAttributes() {
+    private VoltageRegulationNetworkStoreAttributes getVoltageRegulationAttributes() {
         RatioTapChangerAttributes attributes = getAttributes();
         return attributes == null ? null : attributes.getVoltageRegulation();
     }
@@ -85,7 +85,7 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
 
     private VoltageRegulation createOrUpdateVoltageRegulation(VoltageRegulation.VoltageRegulationAttributes coreAttributes) {
         if (getVoltageRegulationAttributes() == null) {
-            VoltageRegulationAttributes attributes = VoltageRegulationAttributes.builder()
+            VoltageRegulationNetworkStoreAttributes attributes = VoltageRegulationNetworkStoreAttributes.builder()
                 .regulatingEquipmentId(getTransformer().getId())
                 .regulatingResourceType(getTransformer().getResource().getType())
                 .regulatingTapChangerType(getRegulatingTapChangerType())

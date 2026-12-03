@@ -48,7 +48,7 @@ public class VscConverterStationAttributes extends AbstractRegulatingEquipmentAt
     private double localTargetV;
 
     @Schema(description = "Voltage regulation")
-    private VoltageRegulationAttributes voltageRegulation;
+    private VoltageRegulationNetworkStoreAttributes voltageRegulation;
 
     @Schema(description = "Reactive limits of the vsc station")
     private ReactiveLimitsAttributes reactiveLimits;

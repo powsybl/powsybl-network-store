@@ -50,7 +50,7 @@ public class StaticVarCompensatorAttributes extends AbstractRegulatingEquipmentA
     private double localTargetQ;
 
     @Schema(description = "Voltage regulation")
-    private VoltageRegulationAttributes voltageRegulation;
+    private VoltageRegulationNetworkStoreAttributes voltageRegulation;
 
     @JsonView(AttributeFilter.JsonViews.OnlySv.class)
     @Schema(description = "Active power in MW")

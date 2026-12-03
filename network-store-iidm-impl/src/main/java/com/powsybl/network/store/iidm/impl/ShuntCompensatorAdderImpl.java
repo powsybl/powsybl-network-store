@@ -254,7 +254,7 @@ public class ShuntCompensatorAdderImpl extends AbstractInjectionAdder<ShuntCompe
             getNetwork().getReportNodeContext().getReportNode());
     }
 
-    private VoltageRegulationAttributes createPersistedVoltageRegulation(String id) {
+    private VoltageRegulationNetworkStoreAttributes createPersistedVoltageRegulation(String id) {
         if (voltageRegulationAttributes == null) {
             return null;
         }
@@ -262,7 +262,7 @@ public class ShuntCompensatorAdderImpl extends AbstractInjectionAdder<ShuntCompe
             ? ((AbstractIdentifiableImpl<?, ?>) voltageRegulationAttributes.terminal().getConnectable()).getResource().getType()
             : ResourceType.SHUNT_COMPENSATOR;
         String regulationMode = voltageRegulationAttributes.mode() != null ? voltageRegulationAttributes.mode().name() : null;
-        return VoltageRegulationAttributes.builder()
+        return VoltageRegulationNetworkStoreAttributes.builder()
             .regulatingEquipmentId(id)
             .regulatingResourceType(ResourceType.SHUNT_COMPENSATOR)
             .regulatingTapChangerType(RegulatingTapChangerType.NONE)
@@ -284,7 +284,7 @@ public class ShuntCompensatorAdderImpl extends AbstractInjectionAdder<ShuntCompe
         checkModelAndSections();
         applyVoltageRegulationBackwardCompatibility();
         checkVoltageRegulation();
-        VoltageRegulationAttributes persistedVoltageRegulation = createPersistedVoltageRegulation(id);
+        VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation = createPersistedVoltageRegulation(id);
 
         Resource<ShuntCompensatorAttributes> resource = Resource.shuntCompensatorBuilder()
                 .id(id)

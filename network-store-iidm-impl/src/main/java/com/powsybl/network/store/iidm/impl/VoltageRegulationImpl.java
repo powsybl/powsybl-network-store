@@ -15,6 +15,7 @@ import com.powsybl.iidm.network.ValidationUtil;
 import com.powsybl.iidm.network.regulation.RegulationMode;
 import com.powsybl.iidm.network.regulation.VoltageRegulation;
 import com.powsybl.iidm.network.regulation.VoltageRegulationHolder;
+import com.powsybl.network.store.model.VoltageRegulationNetworkStoreAttributes;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -53,8 +54,8 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         return regulatingPoint.getNotificationPrefix() + VOLTAGE_REGULATION_PREFIX + attribute;
     }
 
-    private com.powsybl.network.store.model.VoltageRegulationAttributes getVoltageRegulationAttributes() {
-        return (com.powsybl.network.store.model.VoltageRegulationAttributes) regulatingPoint.getAttributes();
+    private VoltageRegulationNetworkStoreAttributes getVoltageRegulationAttributes() {
+        return (VoltageRegulationNetworkStoreAttributes) regulatingPoint.getAttributes();
     }
 
     private AbstractIdentifiableImpl<?, ?> getIdentifiable() {
@@ -70,7 +71,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
     }
 
     VoltageRegulation.VoltageRegulationAttributes toCoreAttributes() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         if (attributes == null) {
             return null;
         }
@@ -93,7 +94,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public double getTargetValue() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         return attributes == null ? Double.NaN : attributes.getTargetValue();
     }
 
@@ -111,7 +112,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public double getTargetDeadband() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         return attributes == null ? Double.NaN : attributes.getTargetDeadband();
     }
 
@@ -129,7 +130,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public double getSlope() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         return attributes == null ? Double.NaN : attributes.getSlope();
     }
 
@@ -196,13 +197,13 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public boolean isWithTerminal() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         return attributes != null && attributes.getRegulatingTerminal() != null;
     }
 
     @Override
     public RegulationMode getMode() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         return attributes == null || attributes.getRegulationMode() == null ? null : RegulationMode.valueOf(attributes.getRegulationMode());
     }
 
@@ -230,7 +231,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public boolean isRegulating() {
-        com.powsybl.network.store.model.VoltageRegulationAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
         return attributes != null && Boolean.TRUE.equals(attributes.getRegulating());
     }
 

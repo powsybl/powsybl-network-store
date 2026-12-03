@@ -47,7 +47,7 @@ public class BatteryAttributes extends AbstractIdentifiableAttributes implements
     private double localTargetV;
 
     @Schema(description = "Voltage regulation")
-    private VoltageRegulationAttributes voltageRegulation;
+    private VoltageRegulationNetworkStoreAttributes voltageRegulation;
 
     @Schema(description = "Minimum active power in MW")
     private double minP;

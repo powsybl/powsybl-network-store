@@ -79,7 +79,7 @@ public class VscConverterStationAdderImpl extends AbstractHvdcConverterStationAd
         }
     }
 
-    private VoltageRegulationAttributes createVoltageRegulationAttributes(String id) {
+    private VoltageRegulationNetworkStoreAttributes createVoltageRegulationAttributes(String id) {
         if (voltageRegulationAttributes == null) {
             return null;
         }
@@ -87,7 +87,7 @@ public class VscConverterStationAdderImpl extends AbstractHvdcConverterStationAd
             ? ((AbstractIdentifiableImpl<?, ?>) voltageRegulationAttributes.terminal().getConnectable()).getResource().getType()
             : ResourceType.VSC_CONVERTER_STATION;
         String regulationMode = voltageRegulationAttributes.mode() != null ? voltageRegulationAttributes.mode().name() : null;
-        return VoltageRegulationAttributes.builder()
+        return VoltageRegulationNetworkStoreAttributes.builder()
             .regulatingEquipmentId(id)
             .regulatingResourceType(ResourceType.VSC_CONVERTER_STATION)
             .regulatingTapChangerType(RegulatingTapChangerType.NONE)
@@ -128,7 +128,7 @@ public class VscConverterStationAdderImpl extends AbstractHvdcConverterStationAd
                         .maxQ(Double.MAX_VALUE)
                         .build();
 
-        VoltageRegulationAttributes persistedVoltageRegulation = createVoltageRegulationAttributes(id);
+        VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation = createVoltageRegulationAttributes(id);
 
         Resource<VscConverterStationAttributes> resource = Resource.vscConverterStationBuilder()
                 .id(id)

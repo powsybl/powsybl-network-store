@@ -61,8 +61,8 @@ public final class InjectionRegulatingPoint<I extends Injection<I> & VoltageRegu
             // the target can be inappropriate if it was a remote regulation
             // (as in the powsybl-core in-memory implementation, these resets are not notified)
             getIdentifiable().updateResourceWithoutNotification(res -> getAttributes().setRegulating(false));
-            if (getAttributes() instanceof VoltageRegulationAttributes voltageRegulationAttributes) {
-                getIdentifiable().updateResourceWithoutNotification(res -> voltageRegulationAttributes.setTargetValue(Double.NaN));
+            if (getAttributes() instanceof VoltageRegulationNetworkStoreAttributes voltageRegulationNetworkStoreAttributes) {
+                getIdentifiable().updateResourceWithoutNotification(res -> voltageRegulationNetworkStoreAttributes.setTargetValue(Double.NaN));
             }
         }
     }

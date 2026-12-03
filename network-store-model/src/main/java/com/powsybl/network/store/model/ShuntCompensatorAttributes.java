@@ -64,7 +64,7 @@ public class ShuntCompensatorAttributes extends AbstractRegulatingEquipmentAttri
     private double localTargetV;
 
     @Schema(description = "Voltage regulation")
-    private VoltageRegulationAttributes voltageRegulation;
+    private VoltageRegulationNetworkStoreAttributes voltageRegulation;
 
     @Builder.Default
     @Schema(description = "regulatingEquipments")

@@ -30,7 +30,7 @@ public abstract class AbstractRegulatingInjection<I extends Injection<I> & Volta
 
     protected abstract Class<? extends VoltageRegulationHolder<?>> getHolderClass();
 
-    protected VoltageRegulationAttributes getVoltageRegulationAttributes() {
+    protected VoltageRegulationNetworkStoreAttributes getVoltageRegulationAttributes() {
         return getResource().getAttributes().getVoltageRegulation();
     }
 
@@ -61,7 +61,7 @@ public abstract class AbstractRegulatingInjection<I extends Injection<I> & Volta
 
     VoltageRegulation createOrUpdateVoltageRegulation(VoltageRegulation.VoltageRegulationAttributes coreAttributes) {
         if (getVoltageRegulationAttributes() == null) {
-            VoltageRegulationAttributes attributes = VoltageRegulationAttributes.builder()
+            VoltageRegulationNetworkStoreAttributes attributes = VoltageRegulationNetworkStoreAttributes.builder()
                 .regulatingEquipmentId(getId())
                 .regulatingResourceType(getResource().getType())
                 .regulatingTapChangerType(RegulatingTapChangerType.NONE)

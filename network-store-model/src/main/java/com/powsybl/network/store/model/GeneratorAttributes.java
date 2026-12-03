@@ -57,7 +57,7 @@ public class GeneratorAttributes extends AbstractRegulatingEquipmentAttributes i
     private double localTargetV;
 
     @Schema(description = "Voltage regulation")
-    private VoltageRegulationAttributes voltageRegulation;
+    private VoltageRegulationNetworkStoreAttributes voltageRegulation;
 
     @Schema(description = "Rated apparent power in MVA")
     private double ratedS;

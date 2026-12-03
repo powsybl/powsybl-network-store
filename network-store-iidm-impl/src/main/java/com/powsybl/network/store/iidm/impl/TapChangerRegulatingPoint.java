@@ -10,6 +10,7 @@ import com.powsybl.commons.report.ReportNode;
 import com.powsybl.iidm.network.Terminal;
 import com.powsybl.network.store.model.Attributes;
 import com.powsybl.network.store.model.RegulatingPointAttributes;
+import com.powsybl.network.store.model.VoltageRegulationNetworkStoreAttributes;
 
 import java.util.function.Function;
 
@@ -46,8 +47,8 @@ public final class TapChangerRegulatingPoint extends AbstractRegulatingPoint {
         // no reset needed on regulation mode
         // (as in the powsybl-core in-memory implementation, these resets are not notified)
         getIdentifiable().updateResourceWithoutNotification(res -> getAttributes().setRegulating(false));
-        if (getAttributes() instanceof com.powsybl.network.store.model.VoltageRegulationAttributes voltageRegulationAttributes) {
-            getIdentifiable().updateResourceWithoutNotification(res -> voltageRegulationAttributes.setTargetValue(Double.NaN));
+        if (getAttributes() instanceof VoltageRegulationNetworkStoreAttributes voltageRegulationNetworkStoreAttributes) {
+            getIdentifiable().updateResourceWithoutNotification(res -> voltageRegulationNetworkStoreAttributes.setTargetValue(Double.NaN));
         }
     }
 }

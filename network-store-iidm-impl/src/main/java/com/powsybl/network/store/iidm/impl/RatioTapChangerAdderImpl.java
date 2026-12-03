@@ -193,11 +193,11 @@ public class RatioTapChangerAdderImpl extends AbstractTapChangerAdder implements
         ValidationUtil.checkOnlyOneTapChangerRegulatingEnabled(tapChangerParent, tapChangers,
             voltageRegulationAttributes != null && voltageRegulationAttributes.isRegulating(), network.getMinValidationLevel(), network.getReportNodeContext().getReportNode());
 
-        VoltageRegulationAttributes persistedVoltageRegulation = null;
+        VoltageRegulationNetworkStoreAttributes persistedVoltageRegulation = null;
         if (voltageRegulationAttributes != null) {
             RegulatingPointAttributes regulatingPointAttributes = createRegulationPointAttributes(tapChangerParent, RegulatingTapChangerType.RATIO_TAP_CHANGER,
                 voltageRegulationAttributes.mode() != null ? voltageRegulationAttributes.mode().name() : null, voltageRegulationAttributes.isRegulating(), voltageRegulationAttributes.terminal());
-            persistedVoltageRegulation = VoltageRegulationAttributes.builder()
+            persistedVoltageRegulation = VoltageRegulationNetworkStoreAttributes.builder()
                 .regulatingEquipmentId(regulatingPointAttributes.getRegulatingEquipmentId())
                 .regulatingResourceType(regulatingPointAttributes.getRegulatingResourceType())
                 .regulatingTapChangerType(regulatingPointAttributes.getRegulatingTapChangerType())
