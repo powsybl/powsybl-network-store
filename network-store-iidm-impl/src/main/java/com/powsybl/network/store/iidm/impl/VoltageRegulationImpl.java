@@ -54,7 +54,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         return regulatingPoint.getNotificationPrefix() + VOLTAGE_REGULATION_PREFIX + attribute;
     }
 
-    private VoltageRegulationNetworkStoreAttributes getVoltageRegulationAttributes() {
+    private VoltageRegulationNetworkStoreAttributes getVoltageRegulationNetworkStoreAttributes() {
         return (VoltageRegulationNetworkStoreAttributes) regulatingPoint.getAttributes();
     }
 
@@ -71,7 +71,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
     }
 
     VoltageRegulation.VoltageRegulationAttributes toVoltageRegulationAttributes() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes == null ? null : new VoltageRegulation.VoltageRegulationAttributes(
             attributes.getTargetValue(),
             attributes.getTargetDeadband(),
@@ -91,7 +91,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public double getTargetValue() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes == null ? Double.NaN : attributes.getTargetValue();
     }
 
@@ -101,7 +101,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         checkAttributes(newAttributes);
         double oldValue = getTargetValue();
         if (Double.compare(targetValue, oldValue) != 0) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setTargetValue(targetValue),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setTargetValue(targetValue),
                 attributeName(TARGET_VALUE), oldValue, targetValue);
         }
         return this;
@@ -109,7 +109,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public double getTargetDeadband() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes == null ? Double.NaN : attributes.getTargetDeadband();
     }
 
@@ -119,7 +119,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         checkAttributes(newAttributes);
         double oldValue = getTargetDeadband();
         if (Double.compare(targetDeadband, oldValue) != 0) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setTargetDeadband(targetDeadband),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setTargetDeadband(targetDeadband),
                 attributeName("TargetDeadband"), oldValue, targetDeadband);
         }
         return this;
@@ -127,7 +127,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public double getSlope() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes == null ? Double.NaN : attributes.getSlope();
     }
 
@@ -137,7 +137,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         checkAttributes(newAttributes);
         double oldValue = getSlope();
         if (Double.compare(slope, oldValue) != 0) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setSlope(slope),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setSlope(slope),
                 attributeName("Slope"), oldValue, slope);
         }
         return this;
@@ -187,20 +187,20 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         }
         ValidationUtil.checkRegulatingTerminal(getValidable(), terminal, getNetwork());
         updateTerminal(terminal);
-        getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setTargetValue(targetValue),
+        getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setTargetValue(targetValue),
             attributeName(TARGET_VALUE), getTargetValue(), targetValue);
         return this;
     }
 
     @Override
     public boolean isWithTerminal() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes != null && attributes.getRegulatingTerminal() != null;
     }
 
     @Override
     public RegulationMode getMode() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes == null || attributes.getRegulationMode() == null ? null : RegulationMode.valueOf(attributes.getRegulationMode());
     }
 
@@ -220,7 +220,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
             getNetwork().getReportNodeContext().getReportNode());
         RegulationMode oldMode = getMode();
         if (mode != oldMode) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setRegulationMode(mode != null ? mode.name() : null),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setRegulationMode(mode != null ? mode.name() : null),
                 attributeName("RegulationMode"), oldMode, mode);
         }
         return this;
@@ -228,7 +228,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public boolean isRegulating() {
-        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationAttributes();
+        VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
         return attributes != null && Boolean.TRUE.equals(attributes.getRegulating());
     }
 
@@ -258,7 +258,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         checkAttributes(newAttributes);
         boolean oldValue = isRegulating();
         if (regulating != oldValue) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setRegulating(regulating),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setRegulating(regulating),
                 attributeName("isRegulating"), oldValue, regulating);
         }
         return this;
@@ -268,17 +268,17 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         checkAttributes(attributes);
         RegulationMode oldMode = getMode();
         if (attributes.mode() != oldMode) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setRegulationMode(attributes.mode() != null ? attributes.mode().name() : null),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setRegulationMode(attributes.mode() != null ? attributes.mode().name() : null),
                 attributeName("RegulationMode"), oldMode, attributes.mode());
         }
         double oldSlope = getSlope();
         if (Double.compare(attributes.slope(), oldSlope) != 0) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setSlope(attributes.slope()),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setSlope(attributes.slope()),
                 attributeName("Slope"), oldSlope, attributes.slope());
         }
         double oldTargetDeadband = getTargetDeadband();
         if (Double.compare(attributes.targetDeadband(), oldTargetDeadband) != 0) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setTargetDeadband(attributes.targetDeadband()),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setTargetDeadband(attributes.targetDeadband()),
                 attributeName("TargetDeadband"), oldTargetDeadband, attributes.targetDeadband());
         }
         if (regulatingPoint.getExplicitRegulatingTerminal() != attributes.terminal()) {
@@ -286,12 +286,12 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         }
         double oldTargetValue = getTargetValue();
         if (Double.compare(attributes.targetValue(), oldTargetValue) != 0) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setTargetValue(attributes.targetValue()),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setTargetValue(attributes.targetValue()),
                 attributeName(TARGET_VALUE), oldTargetValue, attributes.targetValue());
         }
         boolean oldRegulating = isRegulating();
         if (attributes.isRegulating() != oldRegulating) {
-            getIdentifiable().updateResource(res -> getVoltageRegulationAttributes().setRegulating(attributes.isRegulating()),
+            getIdentifiable().updateResource(res -> getVoltageRegulationNetworkStoreAttributes().setRegulating(attributes.isRegulating()),
                 attributeName("isRegulating"), oldRegulating, attributes.isRegulating());
         }
     }
