@@ -11,6 +11,8 @@ import com.powsybl.iidm.network.regulation.RegulationMode;
 import com.powsybl.iidm.network.regulation.VoltageRegulation;
 import com.powsybl.iidm.network.regulation.VoltageRegulationBuilder;
 import com.powsybl.network.store.model.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.function.Function;
@@ -20,6 +22,8 @@ import java.util.function.UnaryOperator;
  * @author Geoffroy Jamgotchian <geoffroy.jamgotchian at rte-france.com>
  */
 public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, RatioTapChangerImpl, RatioTapChangerAttributes> implements RatioTapChanger, Validable {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(RatioTapChangerImpl.class);
 
     private final Function<Attributes, TapChangerParentAttributes> attributesGetter;
 
@@ -80,7 +84,8 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
 
     @Override
     public RatioTapChanger setLocalTargetV(double localTargetV) {
-        // local target voltage is not supported for ratio tap changers
+        // Same behavior as powsybl-core - not supported for ratio tap changers
+        LOGGER.warn("Ignored operation, the local target voltage is not supported for ratio tap changer");
         return this;
     }
 
