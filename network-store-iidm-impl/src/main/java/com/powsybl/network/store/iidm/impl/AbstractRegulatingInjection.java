@@ -50,13 +50,11 @@ public abstract class AbstractRegulatingInjection<I extends Injection<I> & Volta
 
     @Override
     public void removeVoltageRegulation() {
-        VoltageRegulation oldVoltageRegulation = getVoltageRegulation();
-        if (oldVoltageRegulation != null) {
-            ((VoltageRegulationImpl) oldVoltageRegulation).onRemove();
-        }
-        if (getVoltageRegulationAttributes() != null) {
+        VoltageRegulation voltageRegulation = getVoltageRegulation();
+        if (voltageRegulation != null) {
+            ((VoltageRegulationImpl) voltageRegulation).onRemove();
             updateResource(res -> res.getAttributes().setVoltageRegulation(null),
-                    "VoltageRegulation.removed", oldVoltageRegulation, null);
+                    "VoltageRegulation.removed", voltageRegulation, null);
         }
     }
 
