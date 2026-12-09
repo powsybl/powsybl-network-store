@@ -8,5 +8,8 @@ package com.powsybl.network.store.iidm.impl.tck.voltage.regulation.backward.comp
 
 import com.powsybl.iidm.network.tck.voltage.regulation.backward.compatibility.AbstractVoltageRegulationBackwardCompatibilityOnShuntCompensatorTest;
 
+/**
+ * @author Etienne Homer <etienne.homer at rte-france.com>
+ */
 class VoltageRegulationBackwardCompatibilityOnShuntCompensatorTest extends AbstractVoltageRegulationBackwardCompatibilityOnShuntCompensatorTest {
 }

@@ -12,6 +12,8 @@ import org.junit.jupiter.api.Disabled;
 /**
  * Voltage source converters belong to the detailed DC network model, which is not implemented
  * in the network store yet.
+ *
+ * @author Etienne Homer <etienne.homer at rte-france.com>
  */
 @Disabled("The detailed DC network model is not implemented in the network store")
 class VoltageRegulationBackwardCompatibilityOnVoltageSourceConverterTest extends AbstractVoltageRegulationBackwardCompatibilityOnVoltageSourceConverterTest {

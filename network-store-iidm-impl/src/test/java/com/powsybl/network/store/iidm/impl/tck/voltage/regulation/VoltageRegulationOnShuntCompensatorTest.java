@@ -10,6 +10,9 @@ import com.powsybl.iidm.network.tck.voltage.regulation.AbstractVoltageRegulation
 import com.powsybl.network.store.iidm.impl.tck.ExcludeTestsExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+/**
+ * @author Etienne Homer <etienne.homer at rte-france.com>
+ */
 @ExtendWith(ExcludeTestsExtension.class)
 class VoltageRegulationOnShuntCompensatorTest extends AbstractVoltageRegulationOnShuntCompensatorTest {
 
