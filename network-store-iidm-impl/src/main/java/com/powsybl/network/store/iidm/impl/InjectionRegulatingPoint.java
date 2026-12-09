@@ -20,10 +20,10 @@ import java.util.function.Function;
  * @author Etienne Lesot <etienne.lesot at rte-france.com>
  */
 public final class InjectionRegulatingPoint<I extends Injection<I> & VoltageRegulationHolder<I>, D extends InjectionAttributes & VoltageRegulationHolderAttributes>
-        extends AbstractRegulatingPoint {
+        extends AbstractRegulatingPoint<RegulatingPointAttributes> {
     private final AbstractRegulatingInjection<I, D> injection;
 
-    public InjectionRegulatingPoint(NetworkObjectIndex index, AbstractRegulatingInjection<I, D> injection, Function<Attributes, ? extends RegulatingPointAttributes> attributesGetter) {
+    public InjectionRegulatingPoint(NetworkObjectIndex index, AbstractRegulatingInjection<I, D> injection, Function<Attributes, RegulatingPointAttributes> attributesGetter) {
         super(index, attributesGetter, "VoltageRegulation.Terminal");
         this.injection = injection;
     }

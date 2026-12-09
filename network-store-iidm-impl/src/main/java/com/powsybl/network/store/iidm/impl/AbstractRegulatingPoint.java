@@ -17,14 +17,14 @@ import java.util.function.Function;
 /**
  * @author Etienne Lesot <etienne.lesot at rte-france.com>
  */
-public abstract class AbstractRegulatingPoint {
+public abstract class AbstractRegulatingPoint<T extends RegulatingPointAttributes> {
 
     protected final NetworkObjectIndex index;
-    protected final Function<Attributes, ? extends RegulatingPointAttributes> attributesGetter;
+    protected final Function<Attributes, T> attributesGetter;
     private final String terminalAttribute;
     private static final String REGULATED_RESOURCE_TYPE = "regulatedResourceType";
 
-    protected AbstractRegulatingPoint(NetworkObjectIndex index, Function<Attributes, ? extends RegulatingPointAttributes> attributesGetter, String terminalAttribute) {
+    protected AbstractRegulatingPoint(NetworkObjectIndex index, Function<Attributes, T> attributesGetter, String terminalAttribute) {
         this.index = index;
         this.attributesGetter = attributesGetter;
         this.terminalAttribute = terminalAttribute;
@@ -52,15 +52,15 @@ public abstract class AbstractRegulatingPoint {
         return getAttributes().getRegulatingTapChangerType();
     }
 
-    public abstract RegulatingPointAttributes getAttributes();
+    public abstract T getAttributes();
 
     public Terminal getExplicitRegulatingTerminal() {
-        RegulatingPointAttributes attributes = getAttributes();
+        T attributes = getAttributes();
         return attributes == null ? null : TerminalRefUtils.getTerminal(index, attributes.getRegulatingTerminal());
     }
 
     public Terminal getRegulatingTerminal() {
-        RegulatingPointAttributes attributes = getAttributes();
+        T attributes = getAttributes();
         if (attributes == null) {
             return null;
         }
@@ -70,7 +70,7 @@ public abstract class AbstractRegulatingPoint {
     }
 
     public Terminal getLocalTerminal() {
-        RegulatingPointAttributes attributes = getAttributes();
+        T attributes = getAttributes();
         return attributes == null ? null : TerminalRefUtils.getTerminal(index, attributes.getLocalTerminal());
     }
 
@@ -133,7 +133,7 @@ public abstract class AbstractRegulatingPoint {
     }
 
     void remove() {
-        RegulatingPointAttributes attributes = getAttributes();
+        T attributes = getAttributes();
         if (attributes == null) {
             return;
         }
@@ -145,7 +145,7 @@ public abstract class AbstractRegulatingPoint {
     }
 
     public void removeRegulation(ReportNode reportNode) {
-        RegulatingPointAttributes attributes = getAttributes();
+        T attributes = getAttributes();
         if (attributes == null) {
             return;
         }
@@ -166,7 +166,7 @@ public abstract class AbstractRegulatingPoint {
     }
 
     public Boolean isRegulating() {
-        RegulatingPointAttributes attributes = getAttributes();
+        T attributes = getAttributes();
         return attributes != null && Boolean.TRUE.equals(attributes.getRegulating());
     }
 

@@ -17,18 +17,18 @@ import java.util.function.Function;
 /**
  * @author Etienne Lesot <etienne.lesot at rte-france.com>
  */
-public final class TapChangerRegulatingPoint extends AbstractRegulatingPoint {
+public final class TapChangerRegulatingPoint<T extends RegulatingPointAttributes> extends AbstractRegulatingPoint<T> {
     private final AbstractTapChanger tapChanger;
 
     public TapChangerRegulatingPoint(NetworkObjectIndex index, AbstractTapChanger tapChanger,
-                                     Function<Attributes, ? extends RegulatingPointAttributes> attributesGetter,
+                                     Function<Attributes, T> attributesGetter,
                                      String terminalAttribute) {
         super(index, attributesGetter, terminalAttribute);
         this.tapChanger = tapChanger;
     }
 
     @Override
-    public RegulatingPointAttributes getAttributes() {
+    public T getAttributes() {
         return attributesGetter.apply(tapChanger.getAttributes());
     }
 
