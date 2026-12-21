@@ -42,7 +42,8 @@ public class ResourceAttributesRestClientImpl implements ResourceAttributesRestC
     public ResourceAttributesRestClientImpl(RestClient.Builder restClientBuilder) {
         this.restClient = Objects.requireNonNull(restClientBuilder)
             .defaultStatusHandler(new RestClientResponseErrorHandler())
-            .messageConverters(ResourceAttributesRestClientImpl::enableDefaultViewInclusion)
+            .configureMessageConverters(convertersBuilder ->
+                convertersBuilder.configureMessageConvertersList(ResourceAttributesRestClientImpl::enableDefaultViewInclusion))
             .build();
     }
 
@@ -52,17 +53,19 @@ public class ResourceAttributesRestClientImpl implements ResourceAttributesRestC
         this.restClient = Objects.requireNonNull(restClientBuilder)
             .defaultStatusHandler(new RestClientResponseErrorHandler())
             .baseUrl(baseUri + NetworkStoreApi.VERSION)
-            .messageConverters(ResourceAttributesRestClientImpl::enableDefaultViewInclusion)
+            .configureMessageConverters(convertersBuilder ->
+                convertersBuilder.configureMessageConvertersList(ResourceAttributesRestClientImpl::enableDefaultViewInclusion))
             .build();
     }
 
     public static RestClient.Builder createRestClientBuilder(String baseUri) {
         return RestClient.builder()
             .baseUrl(baseUri + NetworkStoreApi.VERSION)
-            .messageConverters(converters -> {
-                converters.clear();
-                converters.add(createMapping());
-            });
+            .configureMessageConverters(convertersBuilder ->
+                convertersBuilder.configureMessageConvertersList(converters -> {
+                    converters.clear();
+                    converters.add(createMapping());
+                }));
     }
 
     private static ObjectMapper createObjectMapper() {
