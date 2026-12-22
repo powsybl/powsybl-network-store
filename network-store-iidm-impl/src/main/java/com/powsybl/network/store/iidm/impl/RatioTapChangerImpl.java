@@ -197,8 +197,6 @@ public class RatioTapChangerImpl extends AbstractTapChanger<TapChangerParent, Ra
         VoltageRegulation voltageRegulation = getVoltageRegulation();
         if (voltageRegulation != null) {
             ((VoltageRegulationImpl) voltageRegulation).onRemove();
-        } else {
-            regulatingPoint.remove();
         }
         parent.setRatioTapChanger(null);
     }
