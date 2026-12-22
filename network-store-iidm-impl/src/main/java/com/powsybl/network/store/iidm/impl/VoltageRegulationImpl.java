@@ -215,7 +215,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
             false,
             isRegulating(),
             isWithTerminal(),
-            getMode(),
+            mode,
             getNetwork().getMinValidationLevel(),
             getNetwork().getReportNodeContext().getReportNode());
         RegulationMode oldMode = getMode();
