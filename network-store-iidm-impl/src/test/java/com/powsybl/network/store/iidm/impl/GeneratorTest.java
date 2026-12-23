@@ -43,6 +43,24 @@ class GeneratorTest {
     }
 
     @Test
+    void testRemoveVoltageRegulationClearsRemoteTerminal() {
+        Network network = FourSubstationsNodeBreakerFactory.create();
+        Generator generator = network.getGenerator("GH3");
+        Load load = network.getLoad("LD1");
+        Terminal terminal = load.getTerminal();
+        generator.getVoltageRegulation().setTerminal(terminal, 225);
+
+        assertEquals(1, ((LoadImpl) load).getResource().getAttributes().getRegulatingEquipments().size());
+        assertEquals(1, terminal.getReferrers().size());
+
+        generator.removeVoltageRegulation();
+
+        assertNull(generator.getVoltageRegulation());
+        assertTrue(((LoadImpl) load).getResource().getAttributes().getRegulatingEquipments().isEmpty());
+        assertTrue(terminal.getReferrers().isEmpty());
+    }
+
+    @Test
     void testRegulationWhenRegulatedElementOnSameBusIsRemoved() {
         Network network = FourSubstationsNodeBreakerFactory.create();
 

@@ -52,6 +52,32 @@ class TwoWindingsTransformerTest {
     }
 
     @Test
+    void testRemoveRatioTapChangerRegulationClearsRemoteTerminal() {
+        Network network = FourSubstationsNodeBreakerFactory.create();
+        RatioTapChanger ratioTapChanger = network.getTwoWindingsTransformer("TWT").getRatioTapChanger();
+        Load load = network.getLoad("LD1");
+        Terminal terminal = load.getTerminal();
+        ratioTapChanger.getVoltageRegulation().setTerminal(terminal, 225);
+
+        assertEquals(1, ((LoadImpl) load).getResource().getAttributes().getRegulatingEquipments().size());
+        ratioTapChanger.removeVoltageRegulation();
+        assertTrue(((LoadImpl) load).getResource().getAttributes().getRegulatingEquipments().isEmpty());
+        assertTrue(terminal.getReferrers().isEmpty());
+
+        ratioTapChanger.newVoltageRegulation()
+            .withMode(RegulationMode.VOLTAGE)
+            .withTerminal(terminal)
+            .withTargetValue(225)
+            .withRegulating(false)
+            .build();
+        assertEquals(1, ((LoadImpl) load).getResource().getAttributes().getRegulatingEquipments().size());
+
+        ratioTapChanger.remove();
+        assertTrue(((LoadImpl) load).getResource().getAttributes().getRegulatingEquipments().isEmpty());
+        assertTrue(terminal.getReferrers().isEmpty());
+    }
+
+    @Test
     void testTapChangerEqualsAndHashCode() {
         Network network = createNetwork();
         TwoWindingsTransformer twtWithPhaseTapChanger = network.getTwoWindingsTransformer("a708c3bc-465d-4fe7-b6ef-6fa6408a62b0");

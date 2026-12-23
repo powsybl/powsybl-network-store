@@ -53,6 +53,7 @@ public abstract class AbstractRegulatingInjection<I extends Injection<I> & Volta
         VoltageRegulation voltageRegulation = getVoltageRegulation();
         if (voltageRegulation != null) {
             ((VoltageRegulationImpl) voltageRegulation).onRemove();
+            regulatingPoint.remove();
             updateResource(res -> res.getAttributes().setVoltageRegulation(null),
                     "VoltageRegulation.removed", voltageRegulation, null);
         }
