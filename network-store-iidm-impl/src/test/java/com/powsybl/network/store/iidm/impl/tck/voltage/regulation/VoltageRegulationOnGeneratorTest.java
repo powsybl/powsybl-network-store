@@ -6,8 +6,13 @@
  */
 package com.powsybl.network.store.iidm.impl.tck.voltage.regulation;
 
+import com.powsybl.iidm.network.Generator;
+import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.tck.voltage.regulation.AbstractVoltageRegulationOnGeneratorTest;
+import com.powsybl.iidm.network.test.BatteryNetworkFactory;
 import com.powsybl.network.store.iidm.impl.tck.ExcludeTestsExtension;
+import com.powsybl.network.store.iidm.impl.tck.VoltageRegulationTestUtils;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 /**
@@ -30,5 +35,24 @@ class VoltageRegulationOnGeneratorTest extends AbstractVoltageRegulationOnGenera
     public void testCreateVoltageRegulationInMultiVariant() {
         // network store iidm implementation supports structure modification in variants. Should not throw exception.
     }
-    //TODO in this PR: add multi variant tests
+
+    @Test
+    void testVoltageRegulationInMultiVariants() {
+        Network network = BatteryNetworkFactory.create();
+        Generator generator = createGenerator(network);
+        VoltageRegulationTestUtils.assertVoltageRegulationInMultiVariants(network, generator, network.getBattery("BAT").getTerminal());
+    }
+
+    private Generator createGenerator(Network network) {
+        return network.getVoltageLevel("VLGEN").newGenerator()
+            .setId("variantGenerator")
+            .setBus("NGEN")
+            .setConnectableBus("NGEN")
+            .setMinP(12)
+            .setMaxP(120)
+            .setTargetP(100)
+            .setLocalTargetQ(15)
+            .setLocalTargetV(25)
+            .add();
+    }
 }

@@ -7,6 +7,8 @@
 package com.powsybl.network.store.iidm.impl.tck;
 
 import com.powsybl.iidm.network.Network;
+import com.powsybl.iidm.network.RatioTapChanger;
+import com.powsybl.iidm.network.Terminal;
 import com.powsybl.iidm.network.VariantManager;
 import com.powsybl.iidm.network.VariantManagerConstants;
 import com.powsybl.iidm.network.regulation.RegulationMode;
@@ -65,6 +67,75 @@ public final class VoltageRegulationTestUtils {
 
         variantManager.setWorkingVariant(variant1);
         assertNull(holder.getVoltageRegulation());
+    }
+
+    public static void assertVoltageRegulationInMultiVariants(Network network, VoltageRegulationHolder<?> holder, Terminal remoteTerminal) {
+        VariantManager variantManager = network.getVariantManager();
+        Terminal otherTerminal = network.getBattery("BAT2").getTerminal();
+        assertNull(holder.getVoltageRegulation());
+        variantManager.cloneVariant(VariantManagerConstants.INITIAL_VARIANT_ID, List.of("variant1", "variant2"));
+
+        variantManager.setWorkingVariant("variant1");
+        holder.newVoltageRegulation()
+            .withMode(RegulationMode.VOLTAGE)
+            .withTerminal(remoteTerminal)
+            .withTargetValue(120)
+            .withTargetDeadband(10)
+            .withRegulating(true)
+            .build();
+
+        variantManager.setWorkingVariant("variant2");
+        assertNull(holder.getVoltageRegulation());
+        holder.newVoltageRegulation()
+            .withMode(RegulationMode.VOLTAGE)
+            .withTerminal(otherTerminal)
+            .withTargetValue(230)
+            .withTargetDeadband(10)
+            .withRegulating(true)
+            .build();
+
+        variantManager.setWorkingVariant("variant1");
+        assertEquals(remoteTerminal, holder.getVoltageRegulation().getTerminal());
+        assertEquals(120, holder.getVoltageRegulation().getTargetValue());
+        holder.newVoltageRegulation()
+            .withMode(RegulationMode.VOLTAGE)
+            .withTerminal(otherTerminal)
+            .withTargetValue(150)
+            .withTargetDeadband(10)
+            .withRegulating(true)
+            .build();
+        assertEquals(otherTerminal, holder.getVoltageRegulation().getTerminal());
+        assertEquals(150, holder.getVoltageRegulation().getTargetValue());
+
+        variantManager.setWorkingVariant("variant2");
+        assertEquals(otherTerminal, holder.getVoltageRegulation().getTerminal());
+        assertEquals(230, holder.getVoltageRegulation().getTargetValue());
+
+        variantManager.setWorkingVariant("variant1");
+        VoltageRegulation regulation = holder.getVoltageRegulation();
+        if (holder instanceof RatioTapChanger) {
+            regulation.setRegulating(false);
+        }
+        double localTargetValue = holder instanceof RatioTapChanger ? 150 : Double.NaN;
+        regulation.setTerminal(null, localTargetValue);
+        assertNull(holder.getVoltageRegulation().getTerminal());
+        if (holder instanceof RatioTapChanger) {
+            assertEquals(150, holder.getVoltageRegulation().getTargetValue());
+        } else {
+            assertTrue(Double.isNaN(holder.getVoltageRegulation().getTargetValue()));
+        }
+
+        variantManager.setWorkingVariant(VariantManagerConstants.INITIAL_VARIANT_ID);
+        assertNull(holder.getVoltageRegulation());
+        variantManager.setWorkingVariant("variant2");
+        assertEquals(otherTerminal, holder.getVoltageRegulation().getTerminal());
+        assertEquals(230, holder.getVoltageRegulation().getTargetValue());
+
+        variantManager.setWorkingVariant("variant1");
+        holder.removeVoltageRegulation();
+        assertNull(holder.getVoltageRegulation());
+        variantManager.setWorkingVariant("variant2");
+        assertEquals(230, holder.getVoltageRegulation().getTargetValue());
     }
 
     private static void assertVariant1Values(VoltageRegulation voltageRegulation) {
