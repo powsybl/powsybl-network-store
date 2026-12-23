@@ -22,8 +22,8 @@ public final class TapChangerRegulatingPoint<T extends RegulatingPointAttributes
 
     public TapChangerRegulatingPoint(NetworkObjectIndex index, AbstractTapChanger tapChanger,
                                      Function<Attributes, T> attributesGetter,
-                                     String terminalAttribute) {
-        super(index, attributesGetter, terminalAttribute);
+                                     String notificationAttribute) {
+        super(index, attributesGetter, notificationAttribute);
         this.tapChanger = tapChanger;
     }
 
