@@ -49,7 +49,8 @@ public abstract class AbstractRegulatingPoint<T extends RegulatingPointAttribute
     }
 
     public RegulatingTapChangerType getRegulatingTapChangerType() {
-        return getAttributes().getRegulatingTapChangerType();
+        T attributes = getAttributes();
+        return attributes == null ? null : attributes.getRegulatingTapChangerType();
     }
 
     public abstract T getAttributes();
