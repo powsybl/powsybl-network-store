@@ -29,7 +29,8 @@ public final class TapChangerRegulatingPoint<T extends RegulatingPointAttributes
 
     @Override
     public T getAttributes() {
-        return attributesGetter.apply(tapChanger.getAttributes());
+        var attributes = tapChanger.getAttributes();
+        return attributes == null ? null : attributesGetter.apply(attributes);
     }
 
     @Override
