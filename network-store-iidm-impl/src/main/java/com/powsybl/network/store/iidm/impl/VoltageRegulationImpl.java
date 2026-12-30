@@ -326,11 +326,13 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
         VoltageRegulationImpl that = (VoltageRegulationImpl) object;
         return index == that.index
             && Objects.equals(regulatingEquipmentId, that.regulatingEquipmentId)
-            && holderClass == that.holderClass;
+            && holderClass == that.holderClass
+            // Used to distinguish between instances of voltage regulation of 3 windings transformer's tap changers
+            && regulatingPoint.getRegulatingTapChangerType() == that.regulatingPoint.getRegulatingTapChangerType();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(index, regulatingEquipmentId, holderClass);
+        return Objects.hash(index, regulatingEquipmentId, holderClass, regulatingPoint.getRegulatingTapChangerType());
     }
 }
