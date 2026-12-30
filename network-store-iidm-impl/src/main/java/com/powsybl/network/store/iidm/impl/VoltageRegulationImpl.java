@@ -157,7 +157,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public void onReferencedRemoval(Terminal removedTerminal) {
-        if (getTerminal() == removedTerminal) {
+        if (getIdentifiable().getNullableResource() != null && getTerminal() == removedTerminal) {
             regulatingPoint.removeRegulation(getNetwork().getReportNodeContext().getReportNode());
         }
     }

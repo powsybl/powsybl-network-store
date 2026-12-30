@@ -152,16 +152,16 @@ public class VscConverterStationImpl extends AbstractRegulatingInjection<VscConv
 
     @Override
     public void remove() {
+        HvdcLine hvdcLine = getHvdcLine(); // For optimization
+        if (hvdcLine != null) {
+            throw new ValidationException(this, "Impossible to remove this converter station (still attached to '" + hvdcLine.getId() + "')");
+        }
         var resource = getResource();
         for (Terminal terminal : getTerminals()) {
             ((TerminalImpl<?>) terminal).removeAsRegulatingPoint();
             ((TerminalImpl<?>) terminal).getReferrerManager().notifyOfRemoval();
         }
         this.removeVoltageRegulation();
-        HvdcLine hvdcLine = getHvdcLine(); // For optimization
-        if (hvdcLine != null) {
-            throw new ValidationException(this, "Impossible to remove this converter station (still attached to '" + hvdcLine.getId() + "')");
-        }
         index.notifyBeforeRemoval(this);
         // invalidate calculated buses before removal otherwise voltage levels won't be accessible anymore for topology invalidation!
         invalidateCalculatedBuses(getTerminals());
