@@ -47,23 +47,22 @@ public final class InjectionRegulatingPoint<I extends Injection<I> & VoltageRegu
     @Override
     protected void resetRegulatingAndRegulationMode(Terminal regulatingTerminal, Terminal localTerminal, ReportNode reportNode) {
         // if localTerminal or regulatingTerminal is not connected then the bus is null
-        if (regulatingTerminal != null && localTerminal != null && localTerminal.isConnected() && regulatingTerminal.isConnected()) {
-            if (getAttributes().getRegulatingResourceType() == ResourceType.STATIC_VAR_COMPENSATOR) {
-                // for svc we set the regulation mode to VOLTAGE if the regulation was not on the same bus than the svc.
-                // If the svc is on the same bus were the equipment was removed we keep the regulation
-                setRegulationMode("VoltageRegulation.RegulationMode", RegulationMode.VOLTAGE.name());
-                reportNode.newReportNode()
-                    .withMessageTemplate("network.store.resetSVCRegulationMode")
-                    .withUntypedValue("identifiableId", getRegulatingEquipmentId())
-                    .withSeverity(TypedValue.INFO_SEVERITY)
-                    .add();
-            }
-            // the target can be inappropriate if it was a remote regulation
-            // (as in the powsybl-core in-memory implementation, these resets are not notified)
-            getIdentifiable().updateResourceWithoutNotification(res -> getAttributes().setRegulating(false));
-            if (getAttributes() instanceof VoltageRegulationNetworkStoreAttributes voltageRegulationNetworkStoreAttributes) {
-                getIdentifiable().updateResourceWithoutNotification(res -> voltageRegulationNetworkStoreAttributes.setTargetValue(Double.NaN));
-            }
+        if (regulatingTerminal != null && localTerminal != null && localTerminal.isConnected() && regulatingTerminal.isConnected()
+            && getAttributes().getRegulatingResourceType() == ResourceType.STATIC_VAR_COMPENSATOR) {
+            // for svc we set the regulation mode to VOLTAGE if the regulation was not on the same bus than the svc.
+            // If the svc is on the same bus were the equipment was removed we keep the regulation
+            setRegulationMode("VoltageRegulation.RegulationMode", RegulationMode.VOLTAGE.name());
+            reportNode.newReportNode()
+                .withMessageTemplate("network.store.resetSVCRegulationMode")
+                .withUntypedValue("identifiableId", getRegulatingEquipmentId())
+                .withSeverity(TypedValue.INFO_SEVERITY)
+                .add();
+        }
+        // the target can be inappropriate if it was a remote regulation
+        // (as in the powsybl-core in-memory implementation, these resets are not notified)
+        getIdentifiable().updateResourceWithoutNotification(res -> getAttributes().setRegulating(false));
+        if (getAttributes() instanceof VoltageRegulationNetworkStoreAttributes voltageRegulationNetworkStoreAttributes) {
+            getIdentifiable().updateResourceWithoutNotification(res -> voltageRegulationNetworkStoreAttributes.setTargetValue(Double.NaN));
         }
     }
 

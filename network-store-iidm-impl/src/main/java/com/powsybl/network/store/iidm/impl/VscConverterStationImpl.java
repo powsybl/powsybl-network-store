@@ -161,7 +161,7 @@ public class VscConverterStationImpl extends AbstractRegulatingInjection<VscConv
             ((TerminalImpl<?>) terminal).removeAsRegulatingPoint();
             ((TerminalImpl<?>) terminal).getReferrerManager().notifyOfRemoval();
         }
-        this.removeVoltageRegulation();
+        removeVoltageRegulationWithoutValidation();
         index.notifyBeforeRemoval(this);
         // invalidate calculated buses before removal otherwise voltage levels won't be accessible anymore for topology invalidation!
         invalidateCalculatedBuses(getTerminals());

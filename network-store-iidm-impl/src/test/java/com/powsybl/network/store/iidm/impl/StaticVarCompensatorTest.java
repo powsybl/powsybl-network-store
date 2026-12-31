@@ -7,6 +7,7 @@
 package com.powsybl.network.store.iidm.impl;
 
 import com.powsybl.iidm.network.*;
+import com.powsybl.iidm.network.events.UpdateNetworkEvent;
 import com.powsybl.iidm.network.extensions.*;
 import com.powsybl.iidm.network.regulation.RegulationMode;
 import com.powsybl.iidm.network.test.FourSubstationsNodeBreakerFactory;
@@ -221,6 +222,26 @@ class StaticVarCompensatorTest {
         assertEquals(RegulationMode.REACTIVE_POWER, svc.getRegulationMode());
         svc.setRegulating(false);
         assertFalse(svc.isRegulating());
+    }
+
+    //TODO: to remove when deprecated voltage regulation methods are removed.
+    @Test
+    void setVoltageSetpointNotifiesRemoteTargetAsOldValue() {
+        Network network = createNetworkWithSvc();
+        StaticVarCompensator svc = network.getStaticVarCompensator("SVC");
+        svc.newVoltageRegulation()
+            .withMode(RegulationMode.VOLTAGE)
+            .withTargetValue(400.0)
+            .withTerminal(network.getLoad("L1").getTerminal())
+            .withRegulating(true)
+            .build();
+        NetworkEventRecorder eventRecorder = new NetworkEventRecorder();
+        network.addListener(eventRecorder);
+
+        // the new value equals the local target V but differs from the remote target
+        svc.setVoltageSetpoint(380.0);
+        assertTrue(eventRecorder.getEvents().contains(
+            new UpdateNetworkEvent("SVC", "voltageSetpoint", VariantManagerConstants.INITIAL_VARIANT_ID, 400.0, 380.0)));
     }
 
     private static Network createNetworkWithSvc() {

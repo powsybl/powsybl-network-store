@@ -162,7 +162,7 @@ public class StaticVarCompensatorImpl extends AbstractRegulatingInjection<Static
             ((TerminalImpl<?>) terminal).removeAsRegulatingPoint();
             ((TerminalImpl<?>) terminal).getReferrerManager().notifyOfRemoval();
         }
-        this.removeVoltageRegulation();
+        removeVoltageRegulationWithoutValidation();
         // invalidate calculated buses before removal otherwise voltage levels won't be accessible anymore for topology invalidation!
         invalidateCalculatedBuses(getTerminals());
         index.removeStaticVarCompensator(resource.getId());
@@ -200,7 +200,7 @@ public class StaticVarCompensatorImpl extends AbstractRegulatingInjection<Static
     @Deprecated(forRemoval = true, since = "7.4.0")
     @Override
     public StaticVarCompensator setVoltageSetpoint(double voltageSetpoint) {
-        double oldValue = getLocalTargetV();
+        double oldValue = getVoltageSetpoint();
         VoltageRegulation voltageRegulation = getVoltageRegulation();
         if (voltageRegulation != null && hasRegulatingTerminal() && isWithMode(RegulationMode.VOLTAGE)) {
             voltageRegulation.setTargetValue(voltageSetpoint);
@@ -221,7 +221,7 @@ public class StaticVarCompensatorImpl extends AbstractRegulatingInjection<Static
     @Deprecated(forRemoval = true, since = "7.4.0")
     @Override
     public StaticVarCompensator setReactivePowerSetpoint(double reactivePowerSetpoint) {
-        double oldValue = getLocalTargetQ();
+        double oldValue = getReactivePowerSetpoint();
         VoltageRegulation voltageRegulation = getVoltageRegulation();
         if (voltageRegulation != null && hasRegulatingTerminal() && isWithMode(RegulationMode.REACTIVE_POWER)) {
             voltageRegulation.setTargetValue(reactivePowerSetpoint);

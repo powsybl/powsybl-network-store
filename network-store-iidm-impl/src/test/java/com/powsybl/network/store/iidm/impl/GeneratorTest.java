@@ -352,4 +352,18 @@ class GeneratorTest {
         assertFalse(generator.isVoltageRegulatorOn());
     }
 
+    @Test
+    void removeVoltageRegulationRequiresLocalTargetQ() {
+        Network network = FourSubstationsNodeBreakerFactory.create();
+        Generator generator = network.getGenerator("GH1");
+        generator.setLocalTargetQ(Double.NaN);
+
+        assertThrows(ValidationException.class, generator::removeVoltageRegulation);
+        assertNotNull(generator.getVoltageRegulation());
+
+        // removing the generator does not require a local target Q
+        generator.remove();
+        assertNull(network.getGenerator("GH1"));
+    }
+
 }

@@ -51,7 +51,7 @@ class StaticVarCompensatorTest extends AbstractStaticVarCompensatorTest {
         network.getLoad("load").remove();
         Assertions.assertEquals("SVC2", svc.getRegulatingTerminal().getConnectable().getId());
         Assertions.assertEquals(RegulationMode.VOLTAGE, svc.getVoltageRegulation().getMode());
-        Assertions.assertTrue(svc.isRegulating());
+        Assertions.assertFalse(svc.isRegulating());
 
         svc.getVoltageRegulation().setTerminal(network.getGenerator("G1").getTerminal(), svc.getVoltageRegulation().getTargetValue());
         Assertions.assertEquals("G1", svc.getRegulatingTerminal().getConnectable().getId());

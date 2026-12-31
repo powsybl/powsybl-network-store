@@ -7,6 +7,7 @@
 package com.powsybl.network.store.iidm.impl;
 
 import com.powsybl.iidm.network.Injection;
+import com.powsybl.iidm.network.ValidationUtil;
 import com.powsybl.iidm.network.regulation.VoltageRegulation;
 import com.powsybl.iidm.network.regulation.VoltageRegulationBuilder;
 import com.powsybl.iidm.network.regulation.VoltageRegulationHolder;
@@ -50,6 +51,21 @@ public abstract class AbstractRegulatingInjection<I extends Injection<I> & Volta
 
     @Override
     public void removeVoltageRegulation() {
+        ValidationUtil.checkLocalTargetQandV(this,
+            getHolderClass(),
+            getLocalTargetV(),
+            getLocalTargetQ(),
+            true,
+            false,
+            false,
+            null,
+            getNetwork().getMinValidationLevel(),
+            getNetwork().getReportNodeContext().getReportNode());
+        removeVoltageRegulationWithoutValidation();
+    }
+
+    // used on equipment removal, where no local target is required anymore
+    void removeVoltageRegulationWithoutValidation() {
         VoltageRegulation voltageRegulation = getVoltageRegulation();
         if (voltageRegulation != null) {
             ((VoltageRegulationImpl) voltageRegulation).onRemove();
