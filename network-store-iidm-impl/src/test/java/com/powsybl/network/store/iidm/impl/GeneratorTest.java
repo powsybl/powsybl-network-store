@@ -6,9 +6,11 @@
  */
 package com.powsybl.network.store.iidm.impl;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.*;
 import com.powsybl.iidm.network.regulation.RegulationMode;
+import com.powsybl.iidm.network.regulation.VoltageRegulation;
 import com.powsybl.iidm.network.test.FourSubstationsNodeBreakerFactory;
 import org.junit.jupiter.api.Test;
 
@@ -364,6 +366,17 @@ class GeneratorTest {
         // removing the generator does not require a local target Q
         generator.remove();
         assertNull(network.getGenerator("GH1"));
+    }
+
+    @Test
+    void setOnRemovedVoltageRegulationThrows() {
+        Network network = FourSubstationsNodeBreakerFactory.create();
+        Generator generator = network.getGenerator("GH1");
+        VoltageRegulation voltageRegulation = generator.getVoltageRegulation();
+        generator.removeVoltageRegulation();
+
+        PowsyblException e = assertThrows(PowsyblException.class, () -> voltageRegulation.setTargetValue(400));
+        assertEquals("Voltage regulation of 'GH1' has been removed", e.getMessage());
     }
 
 }

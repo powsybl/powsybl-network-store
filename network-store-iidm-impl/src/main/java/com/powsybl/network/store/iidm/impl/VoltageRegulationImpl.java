@@ -7,6 +7,7 @@
  */
 package com.powsybl.network.store.iidm.impl;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.iidm.network.RatioTapChanger;
 import com.powsybl.iidm.network.TapChanger;
 import com.powsybl.iidm.network.Terminal;
@@ -72,7 +73,10 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     VoltageRegulation.VoltageRegulationAttributes toVoltageRegulationAttributes() {
         VoltageRegulationNetworkStoreAttributes attributes = getVoltageRegulationNetworkStoreAttributes();
-        return attributes == null ? null : new VoltageRegulation.VoltageRegulationAttributes(
+        if (attributes == null) {
+            throw new PowsyblException("Voltage regulation of '" + regulatingEquipmentId + "' has been removed");
+        }
+        return new VoltageRegulation.VoltageRegulationAttributes(
             attributes.getTargetValue(),
             attributes.getTargetDeadband(),
             attributes.getSlope(),
@@ -82,11 +86,9 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
     }
 
     private void checkAttributes(VoltageRegulation.VoltageRegulationAttributes newAttributes) {
-        if (newAttributes != null) {
-            NetworkImpl network = getNetwork();
-            ValidationUtil.checkVoltageRegulation(getValidable(), newAttributes, network, holderClass,
-                network.getMinValidationLevel(), network.getReportNodeContext().getReportNode());
-        }
+        NetworkImpl network = getNetwork();
+        ValidationUtil.checkVoltageRegulation(getValidable(), newAttributes, network, holderClass,
+            network.getMinValidationLevel(), network.getReportNodeContext().getReportNode());
     }
 
     @Override
@@ -97,7 +99,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public VoltageRegulation setTargetValue(double targetValue) {
-        VoltageRegulation.VoltageRegulationAttributes newAttributes = Objects.requireNonNull(toVoltageRegulationAttributes()).withTargetValue(targetValue);
+        VoltageRegulation.VoltageRegulationAttributes newAttributes = toVoltageRegulationAttributes().withTargetValue(targetValue);
         checkAttributes(newAttributes);
         double oldValue = getTargetValue();
         if (Double.compare(targetValue, oldValue) != 0) {
@@ -115,7 +117,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public VoltageRegulation setTargetDeadband(double targetDeadband) {
-        VoltageRegulation.VoltageRegulationAttributes newAttributes = Objects.requireNonNull(toVoltageRegulationAttributes()).withTargetDeadband(targetDeadband);
+        VoltageRegulation.VoltageRegulationAttributes newAttributes = toVoltageRegulationAttributes().withTargetDeadband(targetDeadband);
         checkAttributes(newAttributes);
         double oldValue = getTargetDeadband();
         if (Double.compare(targetDeadband, oldValue) != 0) {
@@ -133,7 +135,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public VoltageRegulation setSlope(double slope) {
-        VoltageRegulation.VoltageRegulationAttributes newAttributes = Objects.requireNonNull(toVoltageRegulationAttributes()).withSlope(slope);
+        VoltageRegulation.VoltageRegulationAttributes newAttributes = toVoltageRegulationAttributes().withSlope(slope);
         checkAttributes(newAttributes);
         double oldValue = getSlope();
         if (Double.compare(slope, oldValue) != 0) {
@@ -171,7 +173,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public VoltageRegulation setTerminal(Terminal terminal, double targetValue) {
-        VoltageRegulation.VoltageRegulationAttributes newAttributes = Objects.requireNonNull(toVoltageRegulationAttributes()).withTerminalAndTargetValue(terminal, targetValue);
+        VoltageRegulation.VoltageRegulationAttributes newAttributes = toVoltageRegulationAttributes().withTerminalAndTargetValue(terminal, targetValue);
         checkAttributes(newAttributes);
         if (terminal == null) {
             ValidationUtil.checkLocalTargetQandV(getValidable(),
@@ -206,7 +208,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public VoltageRegulation setMode(RegulationMode mode) {
-        VoltageRegulation.VoltageRegulationAttributes newAttributes = Objects.requireNonNull(toVoltageRegulationAttributes()).withMode(mode);
+        VoltageRegulation.VoltageRegulationAttributes newAttributes = toVoltageRegulationAttributes().withMode(mode);
         checkAttributes(newAttributes);
         ValidationUtil.checkLocalTargetQandV(getValidable(),
             holderClass,
@@ -234,7 +236,7 @@ public class VoltageRegulationImpl implements VoltageRegulation, Referrer<Termin
 
     @Override
     public VoltageRegulation setRegulating(boolean regulating) {
-        VoltageRegulation.VoltageRegulationAttributes newAttributes = Objects.requireNonNull(toVoltageRegulationAttributes()).withRegulating(regulating);
+        VoltageRegulation.VoltageRegulationAttributes newAttributes = toVoltageRegulationAttributes().withRegulating(regulating);
         if (holder instanceof RatioTapChanger ratioTapChanger && validable instanceof TapChangerParent parent) {
             NetworkImpl network = getNetwork();
             ValidationUtil.checkRatioTapChangerRegulation(parent, newAttributes,
